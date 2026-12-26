@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SheetCut · Selection review</title>
+<style>
+:root{color-scheme:dark;--line:#30383b;--muted:#a4b2b4;--bright:#edf2f1;--gold:#ffb43f;--cyan:#6bc6ff;--green:#43e1af;--pink:#fa7e85;--violet:#bb94ee;background:#101416;color:var(--bright);font:14px/1.42 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}header,main{max-width:1800px;margin:auto;padding:0 24px}header{display:flex;gap:18px;align-items:center;border-bottom:1px solid var(--line);min-height:60px}h1{font-size:18px;font-weight:620;letter-spacing:-.5px;margin:0}h1 span{font-weight:400;color:var(--muted);margin-left:12px}header small{margin-left:auto;color:var(--muted);font:12px ui-monospace,monospace}
+main{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:16px 22px;padding-top:14px;padding-bottom:24px}aside{display:flex;flex-direction:column;gap:14px}section{padding:14px;background:#171e20;border:1px solid var(--line);border-radius:10px}button{border:1px solid #435054;color:var(--bright);background:#20292c;border-radius:6px;padding:7px 11px;font:inherit;font-weight:550;cursor:pointer}button:hover:enabled{background:#313f43;border-color:#88a6ab}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button.primary{background:var(--green);color:#0f261e;border-color:transparent}button.primary:hover:enabled{background:#88efcd}input[type=range]{accent-color:#68d7c2;min-width:0}
+.titles,.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}.titles{font-size:13px;font-weight:630;padding:8px 0;position:sticky;top:0;z-index:2;background:#101416}.tiles canvas{width:100%;height:clamp(132px,calc((100vh - 332px)/3),350px);display:block;background:#030506;border-radius:5px;cursor:crosshair;touch-action:none}.focused .tiles canvas{height:clamp(245px,58vh,720px)}.strip{display:flex;gap:10px;align-items:center;padding:8px 0}.strip button{padding:3px 10px;font-size:13px}.strip b{min-width:28px}.strip label{color:var(--muted);min-width:106px;font:12px ui-monospace,monospace}.strip input{flex:1}
+.help,.small,p{color:var(--muted);font-size:12.5px;margin:8px 0 0}.help{margin:12px 0 0}.legend,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.legend{font-size:12px;color:#bbc5c7;gap:14px;margin:14px 0 4px}.legend span:before{content:'';display:inline-block;background:var(--ink);height:9px;width:9px;border-radius:2px;margin-right:6px}
+h2{margin:0 0 8px;font-size:11px;letter-spacing:1.25px;text-transform:uppercase;color:var(--muted)}.num{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;text-align:right}.value{display:flex;justify-content:space-between;align-items:center;gap:3px;margin:5px 0}.value span:first-child{color:var(--muted)}.actions{gap:6px;margin-top:12px}.actions button{font-size:13px;flex:1}#risk{overflow-wrap:anywhere;font-size:14px;margin-bottom:8px;white-space:pre-line}#gate{color:var(--gold)}#save{width:100%;margin-top:8px}#decision{margin-top:10px;font-size:13px}.check{display:flex;gap:7px;align-items:center;margin:10px 0 0;font-size:13px}.check input{accent-color:var(--green)}#opacity{max-width:130px}#bad{color:var(--pink)}#bad:empty{display:none}hr{border:0;border-top:1px solid var(--line);margin:11px 0}#global,#physical,#pitch{font-size:12px}
+[hidden]{display:none!important}
+#notice{grid-column:1/-1;border-left:3px solid var(--gold);color:#ffe6bd;background:#31291c;display:flex;gap:14px;align-items:baseline;padding:10px 14px;border-radius:0 7px 7px 0;overflow-wrap:anywhere}
+#notice b{white-space:nowrap;color:#ffca71}
+.ruler{display:flex;align-items:center;min-width:122px;justify-content:flex-end;gap:8px;font-size:12px;color:#cbd5d6}
+.ruler i{display:block;height:7px;border:solid #b8c8cc;border-width:0 1px 2px}
+#selectionNote{margin-top:6px}
+#risk{line-height:1.45}
+#case{white-space:nowrap}
+#brief{margin-top:0}
+#status{color:var(--gold);font-size:12px}
+#placement{color:#ffd499;border:1px solid #795834;padding:4px 8px;border-radius:5px;font-size:12px}
+header{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+#cursorKind{font-size:12px;color:var(--gold);min-height:17px}
+#distance{color:var(--green)}
+#latest{font-size:12px;color:var(--bright)}
+#latest:empty{display:none}
+#jump{white-space:nowrap}
+#points{display:grid;grid-template-columns:85px .8fr 1.25fr;gap:4px;align-items:center;margin-top:10px;text-align:right}
+#points button{padding:5px 2px;font-size:12px}
+#points .num{font-size:12px}
+#points small{color:var(--muted);font-size:11px}
+#points small:first-child{text-align:center}
+.jumpbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 9px;background:#192123;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.jumpbar button{font-size:12px;padding:5px 9px}
+.jumpbar .num{margin-right:auto;color:var(--bright)}
+#island{color:var(--gold);font-weight:600}
+.titles .chosen{box-shadow:inset 0 -2px var(--gold);color:var(--gold)!important}
+#accept,#save:enabled{background:#352912;color:#ffcc7e;border-color:#a88040}
+#accept:hover:enabled,#save:hover:enabled{background:#4a391b}
+#decision{color:#ffcf8a}
+#distance{color:var(--bright)}
+#selectionLegend{--ink:var(--pink)}
+#selectionLegend.lost{--ink:#91adc5}
+.definitions{color:#b9c8c9;font-size:12.5px}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr);gap:16px}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tiles canvas{height:clamp(112px,21vw,235px)}.focused .tiles canvas{height:35vw}header,main{padding-left:12px;padding-right:12px}}
+@media(max-width:670px){#notice{display:block}#notice b{display:block}.ruler,#brief{display:none}header{flex-wrap:wrap;gap:8px}}
+@media(max-width:590px){header small{display:none}aside{display:flex}.titles{font-size:11px}.strip{gap:4px}.strip label{min-width:78px;font-size:10px}.strip button{padding:3px 6px}.tiles,.titles{gap:3px}h1{font-size:16px}.legend{gap:7px}}
+</style></head><body>
+<header><h1>SheetCut <span>Selection review</span></h1><span id="status"></span><strong id="placement"></strong><div id="brief" class="small"></div><small id="case">Private · Offline</small></header>
+<main>
+<div id="notice" hidden role="alert"><b id="noticeTitle"></b><span id="noticeText"></span></div>
+<div>
+<div id="bad" role="alert">Loading native voxels…</div>
+<div class="jumpbar">
+<span>Cursor · source ZYX</span><b id="activeSource" class="num"></b>
+<span id="island" aria-live="polite"></span>
+<button id="prevIsland" title="Previous 26-connected cut island in the original selection">Previous island</button>
+<button id="nextIsland" title="Next 26-connected cut island in the original selection">Next island</button>
+<button id="jump" title="Nearest proposed removal in the original pick, measured from this cursor">Nearest seam</button>
+</div>
+<div class="titles"><span>Native CT</span><span id="beforeTitle" style="color:var(--cyan)">Before · original</span><span id="afterTitle" style="color:var(--green)">After · preview</span><span id="deltaTitle" style="color:var(--pink)">Proposed changes</span></div>
+<div id="views"></div>
+<div class="legend"><span style="--ink:var(--cyan)">Original pick</span><span id="retained" style="--ink:var(--green)">Retained</span><span id="selectionLegend">Detached</span><span style="--ink:var(--gold)">Proposed cut</span><span style="--ink:var(--violet)">Unknown</span><span style="--ink:white">Seed ring</span></div>
+<p class="help">The cursor starts at the nearest proposed cut, if present. Click to move it across all views. Scroll a tile or drag a slider to step through slices. The seed stays fixed. Each ruler shows the scale of its row.</p>
+</div>
+<aside>
+<section>
+<h2 id="gate"></h2>
+<div id="risk"></div>
+<p class="definitions" id="selectionNote">Trace both sides past the turn. Could X be a fold of the wanted sheet? Reject the preview if uncertain.</p>
+<div id="choices" hidden>
+<div class="actions"><button id="accept" disabled>Accept</button><button id="reject" disabled>Reject</button><button id="undo" disabled>Undo</button></div>
+<div id="decision" role="status"></div>
+<button id="save" disabled>Download choice</button>
+<p id="latest" aria-live="polite"></p>
+<p>Undo resets this tab’s choice. Earlier downloads still work. Use the file for your intended choice.</p>
+</div></section>
+<section><h2>Linked cursor · ZYX</h2>
+<div class="value"><span>Local</span><b class="num" id="local"></b></div>
+<div class="value"><span>Source</span><b class="num" id="global"></b></div>
+<div class="value"><span>Position · mm</span><b class="num" id="physical"></b></div>
+<div class="value"><span>Pitch · µm/voxel</span><b class="num" id="pitch"></b></div>
+<div class="value"><span>From seed</span><b class="num" id="distance"></b></div>
+<div class="value"><span>CT · 8-bit</span><b class="num" id="intensity"></b></div>
+<div id="cursorKind"></div>
+<div id="points" aria-label="Jump to a review point">
+<small>Jump to</small><small>Local ZYX</small><small>Source ZYX</small>
+</div>
+<hr>
+<div class="value"><span>Overlay</span><input id="opacity" type="range" min="0" max="100" value="68" aria-label="Overlay opacity"></div>
+<label class="check"><input id="guides" type="checkbox" checked>Cursor guides and seed ring</label></section>
+<section><h2>Local selection · 26-connected</h2><div id="stats"></div><p id="statsNote">Detached voxels exclude the cut itself. Orange marks proposed removals in this preview.</p></section>
+</aside>
+</main>
+<noscript>Enable local JavaScript to review this selection.</noscript>
+<script id="payload" type="application/json">/*PAYLOAD*/</script>
+<script>/*APPLICATION*/</script>
+</body></html>

@@ -14,6 +14,14 @@ Each row selects a 3D component from the same seed across methods. Counts includ
 
 **Avoid hairpin folds and returning sheets.** Two sides of one continuous sheet can look like two competing layers. In a separate synthetic stress check, both U-shaped sheets were incorrectly split. Nearby CT troughs can also coexist with a bright contact. Inspect the actual contact and the sheet's continuation before using a proposal.
 
+## Review three marked points
+
+For a visual workflow, use the [guided preview](guided-preview/README.md). Mark the layer to keep, a second point that must stay connected and a point on a neighboring layer. Step through each proposed cut in the local CT and inspect any return path through the larger mask. The viewer exports a decision you can apply to a separate local selection. The original labels remain untouched.
+
+In [74 additional regions](guided-preview/EVIDENCE.md), a correctly marked continuation reduced severe losses among simulated queries. Of 89 previews offered by the algorithm on PHerc. 1447, 21 still lost substantial same-layer coverage and 35 still reached a neighboring layer. Use the result only in the displayed crop. The three-point study and the earlier two-point results below have different query sets.
+
+The preview is self-contained under `guided-preview/` and has its own CPU environment, original study inputs and test instructions. Run its commands from that folder.
+
 ## Try it on one block
 
 Run from this checkout with Python 3.12 in a fresh environment. The demo downloads a small CT block and corresponding public M7 mask chunks, including a margin for the optional extension. Keep generated files outside the checkout.

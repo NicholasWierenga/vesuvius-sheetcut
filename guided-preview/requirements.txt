@@ -1,0 +1,10 @@
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+tifffile==2026.12.12
+imagecodecs==2026.11.11
+numcodecs==0.18.0
+zarr==3.5.0
+requests==2.34.2
+pytest==9.2.0
+pandas==3.1.2
