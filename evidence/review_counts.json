@@ -1,0 +1,17 @@
+{
+  "CUT": {
+    "events": 8,
+    "near": 1,
+    "changed_voxels": 23
+  },
+  "FILL": {
+    "events": 8,
+    "near": 0,
+    "changed_voxels": 0
+  },
+  "UNCLEAR": {
+    "events": 2,
+    "near": 0,
+    "changed_voxels": 0
+  }
+}

@@ -1,0 +1,16 @@
+block,a,b,margin0,margin8,margin16,margin32
+15-29-11,57,58,separate,merged,merged,merged
+17-20-21,28,29,separate,merged,merged,merged
+17-24-27,25,26,separate,separate,separate,separate
+17-24-27,25,27,separate,separate,separate,separate
+17-24-27,26,27,separate,merged,merged,merged
+20-17-20,54,55,separate,merged,merged,merged
+20-23-15,57,58,separate,separate,separate,separate
+20-23-15,57,59,separate,separate,separate,separate
+20-26-26,26,27,separate,separate,separate,merged
+27-21-32,40,41,separate,merged,merged,merged
+27-21-32,40,42,separate,merged,merged,merged
+27-24-33,40,41,separate,merged,merged,merged
+27-24-33,40,42,separate,merged,merged,merged
+29-27-33,41,42,separate,merged,merged,merged
+30-29-35,54,56,separate,separate,merged,merged

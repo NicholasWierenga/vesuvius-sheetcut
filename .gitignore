@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+*.tif*
+*.np[yz]
+*.zarr/
+*.nrrd
+scratch/
+batch/
+raw/
+
